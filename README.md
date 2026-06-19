@@ -222,11 +222,11 @@ CREATE TABLE subscriptions (
 
 | Name | Cost | Cycle | Type | Yearly | Rating |
 |------|------|-------|------|--------|--------|
-| Netflix | $15.99 | monthly | streaming | $191.88 | 9/10 |
-| Spotify | $12.99 | monthly | streaming | $155.88 | 8/10 |
-| Internet | $79.99 | monthly | utility | $959.88 | 8/10 |
-| Microsoft 365 | $99.99 | yearly | utility | $99.99 | 7/10 |
-| **TOTAL** | — | — | — | **$1,606.63** | — |
+| Netflix | ₹299 | monthly | streaming | ₹3,588 | 9/10 |
+| Spotify | ₹199 | monthly | streaming | ₹2,388 | 8/10 |
+| Internet | ₹999 | monthly | utility | ₹11,988 | 8/10 |
+| Microsoft 365 | ₹999 | yearly | utility | ₹999 | 7/10 |
+| **TOTAL** | — | — | — | **₹18,963** | — |
 
 ---
 

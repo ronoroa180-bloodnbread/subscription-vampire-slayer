@@ -144,7 +144,8 @@ def get_subscriptions():
                 'usage_rating': row['usage_rating'],
                 'sub_type': row['sub_type'],
                 'extra_field': row['extra_field'],
-                'yearly_cost': yearly
+                'yearly_cost': yearly,
+                'currency': '₹'
             })
 
         return jsonify({

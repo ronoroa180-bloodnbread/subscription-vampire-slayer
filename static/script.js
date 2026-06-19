@@ -48,8 +48,8 @@ async function loadSubscriptions() {
                     <td><strong>${sub.name}</strong></td>
                     <td>${sub.billing_cycle}</td>
                     <td><span class="badge ${sub.sub_type === 'streaming' ? 'bg-info' : 'bg-success'}">${sub.sub_type}</span></td>
-                    <td>$${sub.cost.toFixed(2)}</td>
-                    <td><strong>$${sub.yearly_cost.toFixed(2)}</strong></td>
+                    <td>Rs. ${sub.cost.toFixed(2)}</td>
+                    <td><strong>Rs. ${sub.yearly_cost.toFixed(2)}</strong></td>
                     <td>${sub.usage_rating}/10</td>
                     <td>${sub.renewal_date}</td>
                     <td>
@@ -63,7 +63,7 @@ async function loadSubscriptions() {
             });
 
             document.getElementById('grandTotal').innerHTML = 
-                `<strong>💸 Grand Total Yearly Spend: $${data.grand_total.toFixed(2)}</strong>`;
+                `<strong>💸 Grand Total Yearly Spend: Rs. ${data.grand_total.toFixed(2)}</strong>`;
         }
 
         showLoading(false);
@@ -191,9 +191,9 @@ async function loadAnalytics() {
         Object.entries(data.yearly_map)
             .sort((a, b) => b[1] - a[1])
             .forEach(([name, cost]) => {
-                yearlyHtml += `<tr><td>${name}</td><td class="text-end"><strong>$${cost.toFixed(2)}</strong></td></tr>`;
+                yearlyHtml += `<tr><td>${name}</td><td class="text-end"><strong>Rs. ${cost.toFixed(2)}</strong></td></tr>`;
             });
-        yearlyHtml += `</tbody><tr class="table-dark"><th>TOTAL</th><th class="text-end">$${data.total_yearly.toFixed(2)}</th></tr></table>`;
+        yearlyHtml += `</tbody><tr class="table-dark"><th>TOTAL</th><th class="text-end">Rs. ${data.total_yearly.toFixed(2)}</th></tr></table>`;
         document.getElementById('yearlyMapContainer').innerHTML = yearlyHtml;
 
         // Vampires
@@ -206,7 +206,7 @@ async function loadAnalytics() {
                 vampiresHtml += `
                     <div class="vampire-item">
                         <strong>${v.name}</strong><br>
-                        💸 $${v.cost.toFixed(2)}/month = $${v.yearly.toFixed(2)}/year
+                        💸 Rs. ${v.cost.toFixed(2)}/month = Rs. ${v.yearly.toFixed(2)}/year
                     </div>
                 `;
             });
@@ -222,7 +222,7 @@ async function loadAnalytics() {
                 bestHtml += `
                     <div class="best-value-item">
                         <strong>#${idx + 1} ${item.name}</strong><br>
-                        💰 $${item.cost_per_use} per use-point | Rating: ${item.rating}/10 | Yearly: $${item.yearly_cost.toFixed(2)}
+                        💰 Rs. ${item.cost_per_use} per use-point | Rating: ${item.rating}/10 | Yearly: Rs. ${item.yearly_cost.toFixed(2)}
                     </div>
                 `;
             });
@@ -265,8 +265,8 @@ document.getElementById('simulatorForm').addEventListener('submit', async (e) =>
             resultsHtml = `
                 <div class="alert alert-warning">
                     <strong>⚠️ Target Not Reachable</strong><br>
-                    Even cancelling all subscriptions saves only $${data.max_possible.toFixed(2)}/year,
-                    which is less than your target of $${target.toFixed(2)}.
+                    Even cancelling all subscriptions saves only Rs. ${data.max_possible.toFixed(2)}/year,
+                    which is less than your target of Rs. ${target.toFixed(2)}.
                 </div>
             `;
         } else {
@@ -278,18 +278,18 @@ document.getElementById('simulatorForm').addEventListener('submit', async (e) =>
             `;
 
             data.subscriptions_to_cancel.forEach(sub => {
-                resultsHtml += `<li><strong>${sub.name}</strong> - saves $${sub.saves.toFixed(2)}/year</li>`;
+                resultsHtml += `<li><strong>${sub.name}</strong> - saves Rs. ${sub.saves.toFixed(2)}/year</li>`;
             });
 
             resultsHtml += `
                     </ul>
                     <hr>
-                    <p><strong>Total Annual Savings: $${data.total_savings.toFixed(2)}</strong></p>
-                    <p>Your target was: $${target.toFixed(2)}</p>
+                    <p><strong>Total Annual Savings: Rs. ${data.total_savings.toFixed(2)}</strong></p>
+                    <p>Your target was: Rs. ${target.toFixed(2)}</p>
             `;
 
             if (data.surplus > 0) {
-                resultsHtml += `<p class="text-success">🎉 Bonus savings: $${data.surplus.toFixed(2)}</p>`;
+                resultsHtml += `<p class="text-success">🎉 Bonus savings: Rs. ${data.surplus.toFixed(2)}</p>`;
             }
 
             resultsHtml += `</div>`;
@@ -326,7 +326,7 @@ async function loadReport() {
                 <div class="card-body">
                     <p><strong>Generated:</strong> ${new Date(data.timestamp).toLocaleString()}</p>
                     <p><strong>Subscriptions on Record:</strong> ${data.subscriptions}</p>
-                    <p><strong>Total Yearly Spend:</strong> <span class="h5" style="color: #8b0000;">$${data.total_yearly.toFixed(2)}</span></p>
+                    <p><strong>Total Yearly Spend:</strong> <span class="h5" style="color: #8b0000;">Rs. ${data.total_yearly.toFixed(2)}</span></p>
                     
                     <hr>
                     <h6>📋 Personalized Advice</h6>

@@ -256,7 +256,7 @@ docker run -p 5000:5000 vampire-slayer
 1. **Open app**: http://localhost:5000/static/index.html
 2. **Tab: Add New**
    - Name: Netflix
-   - Cost: 15.99
+   - Cost: 299
    - Cycle: Monthly
    - Type: Streaming
    - Content Rating: PG-13
@@ -264,20 +264,19 @@ docker run -p 5000:5000 vampire-slayer
    - Renewal: 2026-12-15
    - Click "Add Subscription"
 
-3. **Repeat** for Spotify (Cost: 12.99, Rating: 8/10)
+3. **Repeat** for Spotify (Cost: 199, Rating: 8/10)
 
 4. **Tab: Analytics**
-   - See yearly costs: Netflix $191.88, Spotify $155.88
-   - Both listed as "Vampires" (monthly > $20) ✅
+   - See yearly costs: Netflix Rs. 3,588, Spotify Rs. 2,388
+   - Both listed as "Vampires" (monthly > Rs. 500)
    - Best value calculation shown
 
 5. **Tab: Savings Simulator**
-   - Enter target: $50
-   - System recommends: Cancel Spotify (saves $155.88)
-   - Or cancel Netflix (saves $191.88)
+   - Enter target: 1000
+   - System recommends: Cancel Spotify (saves Rs. 2,388)
 
 6. **Tab: Report**
-   - Shows total yearly spend: $347.76
+   - Shows total yearly spend: Rs. 5,976
    - Advice: Keep both (high ratings, useful services)
 
 ---
