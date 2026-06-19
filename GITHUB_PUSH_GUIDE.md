@@ -57,11 +57,11 @@ git commit -m "Initial commit: Full-stack subscription management app with Flask
 Replace `YOUR_USERNAME` with your actual GitHub username:
 
 ```powershell
-git remote add origin https://github.com/YOUR_USERNAME/subscription-vampire-slayer.git
+git remote add origin https://github.com/ronoroa180-bloodnbread/subscription-vampire-slayer.git
 ```
 
 Verify the remote was added:
-```powershell
+
 git remote -v
 ```
 
